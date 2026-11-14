@@ -35,7 +35,7 @@ always answers "Instance owner already setup".
 ## Improvements over market templates
 
 Market (2026-11, from the caller's scan): plain "n8n" templates ≈2.6k recent deploys, leader ≈14k active with
-health 92; several copies at health 48–80. Typical gaps we address:
+health 92; several copies at health 48–80. Typical gaps we guard against (common in community templates, not checked one by one):
 
 - Setup page open on a public domain (first visitor becomes owner) → owner created from generated variables before the editor is served.
 - `latest`/unpinned images → n8n pinned by tag + digest, Postgres by tag + digest.
@@ -48,7 +48,16 @@ health 92; several copies at health 48–80. Typical gaps we address:
 
 ## Resources
 
-RAM_TBD
+Measured on Railway, test project, 2026-11-14 (n8n 2.47.7, Postgres 18.6):
+
+| Service | Idle, no limit | First boot (migrations) | Under a 0.5 GB limit | CPU idle |
+|---|---|---|---|---|
+| n8n | 0.50 GB | up to 0.85 GB | 0.41-0.42 GB idle; login + Manual Trigger/Code run succeeded | ~0.005 vCPU |
+| Postgres | 0.08-0.16 GB | — | — | ~0.002 vCPU |
+
+Estimated cost for a lightly used instance: ~0.6 GB RAM ≈ $6/month + a little CPU and a <0.5 GB volume ≈ **$6-7/month**.
+Plans: Free (0.5 GB/service) starts and runs small workflows with little headroom; Trial (1 GB), Hobby and Pro recommended.
+Node sizes its heap from the container limit, so on bigger plans n8n simply uses more memory at idle.
 
 Railway prices: RAM $10/GB-month, vCPU $20/vCPU-month, volume $0.15/GB-month.
 

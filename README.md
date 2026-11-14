@@ -4,7 +4,7 @@ n8n is a fair-code workflow automation platform with a visual editor, 400+ integ
 
 ## About Hosting n8n
 
-Most n8n templates either leave the setup page open (the first visitor becomes the owner) or ship a full queue-mode stack you may not need yet. This one is deliberately small: a single n8n process that runs the editor, triggers, webhooks and JavaScript Code nodes, and a Postgres database that keeps workflows, credentials, executions and uploaded files. The n8n version is pinned by tag and digest, the owner login is generated at deploy, old executions are pruned so the database stays small, and n8n waits for Postgres on a cold start instead of crash-looping. RAM_TBD
+Most n8n templates either leave the setup page open (the first visitor becomes the owner) or ship a full queue-mode stack you may not need yet. This one is deliberately small: a single n8n process that runs the editor, triggers, webhooks and JavaScript Code nodes, and a Postgres database that keeps workflows, credentials, executions and uploaded files. The n8n version is pinned by tag and digest, the owner login is generated at deploy, old executions are pruned so the database stays small, and n8n waits for Postgres on a cold start instead of crash-looping. Measured on Railway: about 0.5 GB of RAM for n8n and 0.1 GB for Postgres at idle.
 
 ## Common Use Cases
 
@@ -49,7 +49,7 @@ To use your own email, set `N8N_INSTANCE_OWNER_EMAIL` (before or after the first
 
 **Files and community nodes.** The n8n service has no volume, which keeps it cheap and allows zero-downtime redeploys. Files that workflows handle are stored in Postgres (`N8N_DEFAULT_BINARY_DATA_MODE=database`, up to 512 MiB per file), and community nodes are reinstalled automatically on boot.
 
-**Resources and plans.** RAM_TBD
+**Resources and plans.** Measured on Railway (n8n 2.47.7, 2026-11-14): n8n uses about 0.5 GB of RAM at idle with no memory limit and up to about 0.85 GB while it runs its database migrations on the first boot; Postgres uses about 0.1 GB. That is roughly $6-7 a month at Railway's usage prices for a lightly used instance. Under a 0.5 GB limit (the Free plan's per-service cap) n8n started, idled at about 0.42 GB and ran workflows with Code nodes, so Free works for small automations, but with little headroom: large files, big data sets or many parallel executions can run out of memory there. Trial (1 GB per service) and Hobby or Pro are the comfortable choices. CPU use at idle is close to zero.
 
 **What this template does not include.** Code nodes run JavaScript only (Python Code nodes need n8n's external task runners). There is no queue mode, worker scaling or automatic backup. When one process is no longer enough, move to our **n8n 2 Production Stack (Queue Mode, Workers, Python)** template on Railway: deploy it, then copy your data over by exporting workflows and credentials with `n8n export:workflow --all` and `n8n export:credentials --all --decrypted` (Railway's service shell) and importing them there, or by restoring a `pg_dump` of this Postgres into the new one with the same `N8N_ENCRYPTION_KEY`. Treat decrypted exports as secrets.
 
