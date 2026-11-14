@@ -146,9 +146,19 @@
      "description": "Reinstall community nodes on boot (this service has no volume).",
      "required": false
     },
+    "N8N_UNVERIFIED_PACKAGES_ENABLED": {
+     "defaultValue": "true",
+     "description": "Allow community nodes that n8n has not verified (n8n's current default, set explicitly).",
+     "required": false
+    },
     "N8N_RUNNERS_MODE": {
      "defaultValue": "internal",
      "description": "Code nodes run in a JavaScript task runner inside this service.",
+     "required": false
+    },
+    "N8N_RUNNERS_TASK_TIMEOUT": {
+     "defaultValue": "300",
+     "description": "Seconds a Code node may run (n8n's current default, set explicitly).",
      "required": false
     },
     "EXECUTIONS_DATA_PRUNE": {
@@ -164,6 +174,16 @@
     "EXECUTIONS_DATA_PRUNE_MAX_COUNT": {
      "defaultValue": "10000",
      "description": "Keep at most this many executions (0 = no limit).",
+     "required": false
+    },
+    "N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES": {
+     "defaultValue": "268435456",
+     "description": "Compression node: max unzipped size (256 MiB, n8n's announced future default; protects memory).",
+     "required": false
+    },
+    "N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES": {
+     "defaultValue": "1000",
+     "description": "Compression node: max files per archive (n8n's announced future default).",
      "required": false
     },
     "N8N_DIAGNOSTICS_ENABLED": {
