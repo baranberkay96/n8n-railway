@@ -52,7 +52,7 @@ Measured on Railway, test project, 2026-11-14 (n8n 2.47.7, Postgres 18.6):
 
 | Service | Idle, no limit | First boot (migrations) | Under a 0.5 GB limit | CPU idle |
 |---|---|---|---|---|
-| n8n | 0.50 GB | up to 0.85 GB | 0.41-0.42 GB idle; login + Manual Trigger/Code run succeeded | ~0.005 vCPU |
+| n8n | 0.50 GB | up to 0.85 GB (0.50 GB under a 0.5 GB cap, boot succeeded) | 0.41-0.43 GB idle; login + Manual Trigger/Code run succeeded (published template, capped from the first boot) | ~0.005 vCPU |
 | Postgres | 0.08-0.16 GB | — | — | ~0.002 vCPU |
 
 Estimated cost for a lightly used instance: ~0.6 GB RAM ≈ $6/month + a little CPU and a <0.5 GB volume ≈ **$6-7/month**.
