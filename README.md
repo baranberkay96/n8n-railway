@@ -1,5 +1,7 @@
 # Deploy and Host n8n with Railway
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-2-workflow-automation-postgres?referralCode=20H68q)
+
 n8n is a fair-code workflow automation platform with a visual editor, 400+ integrations, webhooks and AI agent nodes. This community template runs one n8n 2.47.7 service with Postgres: the simple, low-cost setup most projects need, with the owner account created for you so nobody can claim your instance first.
 
 ## About Hosting n8n
