@@ -1,6 +1,6 @@
-# n8n 2 Workflow Automation (Postgres): composer spec
+# n8n Workflow Automation (Postgres): composer spec
 
-Listing name: **n8n 2 Workflow Automation (Postgres)**
+Listing name: **n8n Workflow Automation (Postgres)**
 Description (74 chars): Simple, low-cost n8n with Postgres, secure owner login and pinned version.
 Category: Automation. Icon: `https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/n8n.svg`
 Repository: `baranberkay96/n8n-railway` (this folder is the repo root).
